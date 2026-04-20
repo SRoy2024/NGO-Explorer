@@ -1,38 +1,205 @@
-.App {
+/* Reset & Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f4f8;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* App container */
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Headings */
+h1 {
+  font-size: 2.5rem;
+  color: #1e3a8a;
+  margin-bottom: 5px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+h2 {
+  font-size: 1.2rem;
+  color: #333;
+  margin: 15px 0;
+}
+
+.subtitle {
+  color: #555;
+  font-size: 1rem;
+  margin-bottom: 25px;
+}
+
+/* Search box */
+.search-box {
+  padding: 12px 18px;
+  width: 320px;
+  max-width: 90%;
+  border-radius: 30px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  margin: 20px 0;
+}
+
+.search-box:focus {
+  border-color: #1e3a8a;
+  box-shadow: 0 0 12px rgba(30, 58, 138, 0.3);
+}
+
+/* Events container */
+.events-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+/* Card styling */
+.card {
+  background: linear-gradient(145deg, #ffffff, #e6ecf5);
+  border-radius: 18px;
+  padding: 25px 20px;
+  width: 100%;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+  position: relative;
+}
+
+/* Card hover */
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.18);
+}
+
+/* Card title & text */
+.card h3 {
+  margin-top: 0;
+  color: #1e3a8a;
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  word-wrap: break-word;
+  margin-bottom: 15px;
+}
+
+/* Links */
+.card a {
+  color: #3498db;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(90deg, #3498db, #1e3a8a);
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(52, 152, 219, 0.4);
+}
+
+/* Registered button */
+.registered {
+  background: linear-gradient(90deg, #2ecc71, #27ae60);
+  cursor: default;
+  opacity: 0.9;
+}
+
+.registered:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .events-container {
+    grid-template-columns: 1fr;
   }
 }
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.filter-buttons {
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  border-radius: 25px;
+  border: 2px solid #1e3a8a;
+  background: white;
+  color: #1e3a8a;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  background: #1e3a8a;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.filter-btn.active {
+  background: #1e3a8a;
+  color: white;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.event-location {
+  color: #555;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.event-date {
+  color: #888;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.event-body {
+  color: #555;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
+
+.no-events {
+  text-align: center;
+  color: #888;
+  font-size: 1rem;
+  margin-top: 40px;
 }
